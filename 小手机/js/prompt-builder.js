@@ -1,3 +1,4 @@
+import { worldbookSections } from './worldbook-rules.js';
 import { fallbackCounter, requestBudget } from './token-budget.js';
 
 function archiveText(archive) {
@@ -14,7 +15,7 @@ function merge(messages) {
   return merged;
 }
 /** Trim stored context for the request only. The latest real user message is never silently truncated. */
-export function buildPrompt(conversation, history, settings, profile = {}, memories = [], counter = fallbackCounter) {
+export function buildPrompt(conversation, history, settings, profile = {}, memories = [], counter = fallbackCounter, worldbooks = []) {
   const budget = requestBudget(settings);
   const valid = history.filter(message => typeof message.text === 'string' && message.text.trim() && !['pending', 'failed', 'cancelled', 'interrupted'].includes(message.status) && message.text !== '…' && !message.text.startsWith('⚠'));
   const anchor = valid.findLastIndex(message => message.author === 'mine');
@@ -28,6 +29,7 @@ export function buildPrompt(conversation, history, settings, profile = {}, memor
   const systemMessage = () => ({ role: 'system', content: system });
   if (counter.countMessages([systemMessage(), rows[anchor]]) > budget.input) throw new Error('当前消息或角色设定超出上下文预算，请缩短内容或增加上下文长度。');
   const sections = [
+    ...worldbookSections(worldbooks.find(book => book.id === conversation.worldId), valid),
     profile.nickname ? `用户昵称：${profile.nickname}` : '',
     archiveText(profile.archive) && `用户档案：\n${archiveText(profile.archive)}`,
     archiveText(conversation.archive) && `角色档案：\n${archiveText(conversation.archive)}`,

@@ -334,6 +334,17 @@ body {
 
     </main>
 
+    <style>
+      .world-item { display:flex; align-items:center; gap:12px; padding:14px; width:100%; text-align:left; }
+      .world-item__body { flex:1; min-width:0; }
+      .world-item__actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+      .world-item__actions .btn-pill { padding:7px 10px; font-size:11px; }
+      .world-entry { display:flex; align-items:center; gap:8px; margin:6px 0 0 18px; padding:9px 12px; font-size:12px; }
+      .world-entry__text { flex:1; min-width:0; color:var(--brand-deep); }
+      .world-entry .btn-pill { padding:5px 8px; font-size:10px; }
+      .world-empty { padding:28px 16px; text-align:center; color:var(--brand-muted); }
+    </style>
+
   </div>
   <script type="module" src="js/chat-app.js?v=1794307283"></script>
 </body>

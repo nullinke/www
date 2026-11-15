@@ -199,7 +199,7 @@ function initCharProfilePage() {
           <span class="world-option__chip"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i></span>
           <span class="world-option__body">
             <span class="world-option__name">${escapeHtml(book.name)}</span>
-            <span class="world-option__meta">${escapeHtml(book.meta)}</span>
+            <span class="world-option__meta">${escapeHtml(book.entries ? `${book.entries.length} 条目` : (book.meta || '旧版世界书'))}</span>
           </span>
           ${active === book.id ? '<i class="fa-solid fa-check world-option__check" aria-hidden="true"></i>' : ''}`;
         btn.addEventListener('click', () => bindWorld(book.id, book.name));

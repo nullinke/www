@@ -1,3 +1,4 @@
+import { loadWorldbooks } from './world-state.js';
 import { buildPrompt } from './prompt-builder.js';
 import { tokenCounter, modelSpec, assertRequestBudget } from './token-budget.js';
 import { loadSettings } from './settings-state.js';
@@ -169,7 +170,7 @@ export async function requestCompletion({ messages, stream = false, signal, onCh
 export async function streamChat({ conversation, historyMessages, signal, onChunk, settings = loadSettings() }) {
   const counter = await tokenCounter(settings.models.text.name);
   signal?.throwIfAborted();
-  const prompt = buildPrompt(conversation, historyMessages, settings, loadProfile(), loadMemories(), counter);
+  const prompt = buildPrompt(conversation, historyMessages, settings, loadProfile(), loadMemories(), counter, loadWorldbooks());
   return requestCompletion({
     settings, signal, onChunk, stream: true, messages: prompt.messages, maxOutputTokens: prompt.budget.output,
   });
